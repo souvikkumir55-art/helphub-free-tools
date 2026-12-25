@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HelpHub free ATS-friendly resume builder for job seekers.">
+<title>HelpHub — Free Resume Builder</title>
+<style>
+:root{--navy:#14243a;--blue:#2563eb;--pale:#eff6ff;--ink:#1f2937;--muted:#64748b;--line:#dbe3ee;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:#7dd3fc}
+header small{color:#cbd5e1}.wrap{max-width:1240px;margin:26px auto;padding:0 18px}
+.intro{margin-bottom:20px}.intro h1{margin:0 0 5px;font-size:clamp(24px,4vw,34px);color:var(--navy)}.intro p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 20px #1725540a}
+.panel h2{margin:0 0 15px;font-size:19px;color:var(--navy)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:13px;color:#334155}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}textarea{min-height:85px;resize:vertical}
+.section{border-top:1px solid var(--line);margin-top:18px;padding-top:17px}.section h3{margin:0 0 12px;font-size:15px;color:var(--navy)}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:14px}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef8;color:var(--navy)}.danger{background:#fff1f2;color:#be123c}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.preview-head h2{margin:0}
+.resume{background:white;border:1px solid var(--line);padding:30px;min-height:680px;box-shadow:0 5px 20px #1725540a;color:#222}
+.r-name{font-size:27px;line-height:1.2;color:#16345c;margin:0}.r-contact{font-size:12px;color:#475569;margin:7px 0 18px;overflow-wrap:anywhere}
+.r-section{margin-top:17px}.r-section h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#1d4e89;border-bottom:1px solid #cbd5e1;padding-bottom:5px;margin:0 0 8px}
+.r-section p{white-space:pre-wrap;margin:0;font-size:13px}.r-entry{margin:0 0 10px}.r-entry strong{font-size:13px}.r-entry small{display:block;color:#64748b;font-size:11px}.r-entry p{font-size:12px;margin-top:3px;white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.resume{min-height:500px}.wrap{margin:18px auto}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}.resume{padding:20px}.intro p{font-size:14px}}
+@media print{body{background:white}.no-print,header,.intro,.form-panel,footer{display:none!important}.wrap{margin:0;padding:0;max-width:none}.layout{display:block}.preview-panel{border:0;padding:0;box-shadow:none}.preview-head{display:none}.resume{border:0;box-shadow:none;padding:12mm;min-height:0}.r-name{font-size:25px}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">Help<span>Hub</span></div><small>Free tools for everyone</small></header>
+<main class="wrap">
+<div class="intro"><h1>Free Resume Builder</h1><p>Create a clean, professional, ATS-friendly resume. Fill in your details and download it as a PDF.</p></div>
+<div class="layout">
+<section class="panel form-panel">
+<h2>Your information</h2>
+<div class="formgrid">
+<div class="field"><label for="name">Full name *</label><input id="name" placeholder="e.g. Ankita Sau"></div>
+<div class="field"><label for="role">Target job title</label><input id="role" placeholder="e.g. Office Assistant"></div>
+<div class="field"><label for="phone">Mobile number</label><input id="phone" placeholder="+91 98765 43210"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com"></div>
+<div class="field full"><label for="address">Address / Location</label><input id="address" placeholder="City, State, PIN"></div>
+<div class="field full"><label for="summary">Professional summary</label><textarea id="summary" placeholder="Write 2–3 short sentences about your experience, strengths and career goal."></textarea></div>
+</div>
+<div class="section"><h3>Education</h3><div class="formgrid">
+<div class="field"><label for="degree">Qualification</label><input id="degree" placeholder="B.Sc / Higher Secondary"></div>
+<div class="field"><label for="school">College / Institution</label><input id="school" placeholder="Institution name"></div>
+<div class="field"><label for="year">Year</label><input id="year" placeholder="2020"></div>
+<div class="field"><label for="educationPlace">Location (optional)</label><input id="educationPlace" placeholder="Howrah, West Bengal"></div>
+</div></div>
+<div class="section"><h3>Work experience</h3><div class="formgrid">
+<div class="field"><label for="job">Job title</label><input id="job" placeholder="Warehouse Associate"></div>
+<div class="field"><label for="company">Company</label><input id="company" placeholder="Company name"></div>
+<div class="field"><label for="duration">Duration</label><input id="duration" placeholder="Jan 2024 – Dec 2025"></div>
+<div class="field full"><label for="duties">Responsibilities / achievements</label><textarea id="duties" placeholder="Describe your work and achievements. Use short, clear bullet-style lines."></textarea></div>
+</div></div>
+<div class="section"><h3>Skills & languages</h3><div class="formgrid">
+<div class="field full"><label for="skills">Skills (separate with commas)</label><textarea id="skills" placeholder="MS Word, MS Excel, Communication, Teamwork"></textarea></div>
+<div class="field full"><label for="languages">Languages</label><input id="languages" placeholder="Bengali, Hindi, English"></div>
+</div></div>
+<div class="actions no-print"><button class="primary" type="button" onclick="window.print()">Download PDF</button><button class="secondary" type="button" onclick="clearForm()">Clear form</button></div>
+<p class="hint">Tip: Choose “Save as PDF” in the print window. Your details stay in this browser page and are not sent to a server.</p>
+</section>
+<section class="panel preview-panel">
+<div class="preview-head"><h2>Live resume preview</h2><span class="hint">A4 layout</span></div>
+<article class="resume" id="resume">
+<h1 class="r-name" id="p-name">Your Name</h1><div class="r-contact" id="p-contact">Mobile • Email • Location</div>
+<div class="r-section" id="role-section"><h3>Career Objective</h3><p id="p-role">Target job title</p></div>
+<div class="r-section" id="summary-section"><h3>Professional Summary</h3><p id="p-summary">Your professional summary will appear here.</p></div>
+<div class="r-section" id="education-section"><h3>Education</h3><div class="r-entry"><strong id="p-degree">Your qualification</strong><small id="p-school">Institution • Year</small></div></div>
+<div class="r-section" id="experience-section"><h3>Work Experience</h3><div class="r-entry"><strong id="p-job">Job title</strong><small id="p-company">Company • Duration</small><p id="p-duties"></p></div></div>
+<div class="r-section" id="skills-section"><h3>Skills</h3><p id="p-skills">Your skills</p></div>
+<div class="r-section" id="languages-section"><h3>Languages</h3><p id="p-languages">Your languages</p></div>
+</article>
+</section>
+</div></main>
+<footer>HelpHub • Free tools for everyone • No account or payment required</footer>
+<script>
+const fields=['name','role','phone','email','address','summary','degree','school','year','educationPlace','job','company','duration','duties','skills','languages'];
+const $=id=>document.getElementById(id);
+function val(id, fallback=''){return $(id).value.trim()||fallback}
+function update(){
+ $('p-name').textContent=val('name','Your Name');
+ $('p-contact').textContent=[val('phone'),val('email'),val('address')].filter(Boolean).join('  •  ')||'Mobile • Email • Location';
+ $('p-role').textContent=val('role','Target job title');
+ $('p-summary').textContent=val('summary','Add a short professional summary to introduce yourself.');
+ $('p-degree').textContent=val('degree','Your qualification');
+ $('p-school').textContent=[val('school'),val('educationPlace'),val('year')].filter(Boolean).join(' • ')||'Institution • Year';
+ $('p-job').textContent=val('job','Job title');
+ $('p-company').textContent=[val('company'),val('duration')].filter(Boolean).join(' • ')||'Company • Duration';
+ $('p-duties').textContent=val('duties');
+ $('p-skills').textContent=val('skills','Add your skills, separated by commas.');
+ $('p-languages').textContent=val('languages','Add your languages.');
+ const visibility=[['role-section','role'],['summary-section','summary'],['education-section','degree','school','year'],['experience-section','job','company','duration','duties'],['skills-section','skills'],['languages-section','languages']];
+ visibility.forEach(([section,...ids])=>{$(section).style.display=ids.some(id=>val(id))?'':'none'});
+}
+function clearForm(){if(confirm('Clear all entered information?')){fields.forEach(id=>$(id).value='');update()}}
+fields.forEach(id=>$(id).addEventListener('input',update));update();
+</script>
+</body></html>
